@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Martand × Suhani — Pune City Date</title><link rel="stylesheet" href="style.css"></head><body>
+<div id="game"></div>
+<section id="lobby" class="panel"><div class="brand">MARTAND <span>×</span> SUHANI</div><p class="sub">Your shared open-world date across Pune.</p>
+<label>Character name</label><input id="playerName" maxlength="18" placeholder="Martand or Suhani">
+<div class="choices"><button id="martin" class="choice selected">Martand</button><button id="suhani" class="choice">Suhani</button></div>
+<button id="create" class="primary">Create private room</button><div class="divider">OR JOIN WITH ROOM CODE</div>
+<input id="roomCode" maxlength="6" placeholder="6-character room code"><button id="join" class="secondary">Join room</button>
+<small>One player creates a room and shares its code with the other. Works across different homes after online deployment.</small><p id="lobbyError" class="error"></p></section>
+<div id="hud" class="hidden"><div class="topbar"><b>MARTAND <span>×</span> SUHANI</b><span id="roomLabel">ROOM —</span><button id="leave">Leave</button></div>
+<div id="toast">Explore Pune together</div><div id="mission">DATE MISSION · Visit a clothing shop, buy a new look, then share a meal at home.</div><div id="interaction"></div>
+<div id="joystick"><div id="stick"></div></div><div class="actions"><button id="interact">Interact</button><button id="jump">Jump</button></div>
+<div id="status">🍕 Food: 0 · 🏠 Shared home</div></div>
+<script type="module" src="game.js"></script></body></html>
