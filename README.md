@@ -1,32 +1,35 @@
-# Martand × Suhani — Pune City Date v2
+# MARTAND × SUHANI — Realistic Visual Pass v5
 
-A playable 3D mobile-browser multiplayer prototype with private two-player rooms.
+A browser-based two-player 3D prototype for mobile landscape play. This update improves the visual treatment of the existing prototype; it does **not** turn it into a finished photorealistic GTA-scale game.
 
-## Run
+## Run locally
 Requires Node.js 18+.
+
 ```bash
 npm install
 npm start
 ```
-Open `http://localhost:3000`. For two phones on the same Wi-Fi, use the computer's LAN IP and port 3000 on both devices. One player creates a private room and shares the six-character code.
 
-## Included in v2
-- Three.js 3D third-person scene and mobile joystick
-- Two selectable player characters (Martand / Suhani)
-- Private room creation/joining and WebSocket player synchronization
-- Shared red date car; one room member can drive at a time
-- Shared house with synchronized lights toggle
-- Interactable pizza, burger, café and grocery destinations
-- Food / shared meal counter
-- Clothing shop with five outfit color choices synchronized to the other player
-- Pune-inspired expandable blockout with Shivajinagar, Pune Station, Deccan, Kothrud and Dhayari labels
-- Cosmetic NPC traffic vehicles
+Open `http://localhost:3000`. For play from separate homes, deploy this Node service to a host that supports persistent WebSockets and use the same HTTPS address on both phones. One player creates a private room and shares the room code.
+
+## v5 visual pass
+- More natural daylight, atmospheric fog, shadow quality and physically based material settings.
+- Procedural asphalt and concrete surface textures with roughness-based materials.
+- More detailed building facades, window recesses, balcony rails, roof parapets and shopfront glazing.
+- Improved street layout with sidewalks, lane markings and street-edge details.
+- More human-shaped character proportions with separate head, neck, torso, arms, hands, legs, shoes and simple facial details.
+- Improved car paint, glass, rubber and metallic trim; wheel rotation while driving.
+- Keeps the landscape layout, left movement joystick, right-finger camera drag, separate sit/drive and interact controls.
+
+## Multiplayer included
+- Two-player private room creation/joining using room codes.
+- WebSocket player position and outfit synchronization.
+- Shared car ownership/driver state and shared house light/meal state.
 
 ## Important limitations
-This is an early playable prototype, not a full GTA-scale recreation. The map is a fictionalized Pune-inspired blockout, not a surveyed road network or a complete inventory of real Pune shops. NPC traffic is decorative and currently local to each client; it is not synchronized or intelligent. Shop interactions are prototype actions, not real purchases. The shared home is currently an exterior with a shared light-state interaction; a detailed walkable interior, furniture placement, inventory, collision, pathfinding, voice chat, persistence, secure server-side movement validation and production optimization remain future work.
+This is still a **prototype with procedural geometry and generated textures**. It is not photorealistic, and it does not contain scanned or hand-authored production-quality Pune assets. The current Pune districts and railway-station landmark are approximate game-space representations, not an accurate geospatial reconstruction. Characters do not yet have professional skeletal animation or realistic faces. NPC traffic is decorative and not synchronized. There is no complete interior system, realistic traffic AI, robust collision/vehicle physics, persistent accounts, server-authoritative movement validation, or production-grade security/performance testing.
 
-## Playing from separate homes
-The server must be deployed to a public Node.js host that supports persistent WebSocket connections. Share the deployed HTTPS address and room code. The included server keeps rooms in memory; they reset when the server restarts or both players leave. Use HTTPS/WSS for public deployment.
+To approach high-end realism, the next production stage needs custom or properly licensed assets: realistic rigged characters and animations, detailed vehicle models, real Pune building/station references and environment meshes, PBR albedo/normal/roughness maps, interior assets, optimized LODs, occlusion culling and device testing. GTA V-level quality cannot be produced by a code-only visual tweak.
 
-## Next expansion path
-Build accurately measured Pune district tiles, interiors and storefronts; then add server-authoritative vehicle physics, synchronized NPC traffic, inventory/shop systems, house furnishing, missions, minimap and Android performance optimization.
+## Hosting notes
+The server stores room state in memory. Rooms reset if the server restarts or both players leave. Use HTTPS/WSS for public deployment. The host must support persistent WebSocket connections.
